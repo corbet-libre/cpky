@@ -376,7 +376,7 @@ dependencies = [
 [[package]]
 name = "ckyh"
 version = "0.0.0"
-source = "git+https://git.corbet.ch/corbet-libre/ckyh.git?branch=main#e0ca86168f2260b2c4489232ada56ce86237027d"
+source = "git+https://git.corbet.ch/corbet-libre/ckyh.git?branch=main#ec2811ffbfe08fc97726094246dbb9b3d6e2d84e"
 dependencies = [
  "ciborium",
  "crlt",
@@ -543,7 +543,7 @@ dependencies = [
 [[package]]
 name = "crlt"
 version = "0.0.0"
-source = "git+https://git.corbet.ch/corbet-libre/crlt.git?branch=main#64f93fed6b80e34814fec2f840eed100e33bc403"
+source = "git+https://git.corbet.ch/corbet-libre/crlt.git?branch=main#11850ae64de4535d47662a99388382ad2668ef8c"
 dependencies = [
  "deadpool",
  "libsql",
@@ -603,7 +603,7 @@ dependencies = [
 [[package]]
 name = "csgn"
 version = "0.0.0"
-source = "git+https://git.corbet.ch/corbet-libre/csgn.git?branch=main#e33d6c943d83328ee91f7804d833c9d3be3ac4cf"
+source = "git+https://git.corbet.ch/corbet-libre/csgn.git?branch=main#1cbfb5de5e099dd11424d7da5ce0e331f9ab1b80"
 dependencies = [
  "ciborium-ll",
  "coset",
