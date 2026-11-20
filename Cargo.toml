@@ -56,11 +56,12 @@ hkdf = { version = "0.12", optional = true }
 p256 = { version = "0.14", default-features = false, features = ["ecdsa-core", "ecdsa"], optional = true }
 coset = { version = "0.4", optional = true }
 ciborium = { version = "0.2", optional = true }
+# crypto-bigint 0.7.11 pulls getrandom 0.4 on every target; on wasm32 it needs its wasm_js backend.
+getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", features = ["net", "rt", "sync", "time"] }
-getrandom = "0.4"
 webbrowser = "1"
 reqwest = { version = "0.13", default-features = false, optional = true }
 # reqwest 0.13 offers no ring-backed rustls feature; the callback client selects
@@ -76,7 +77,7 @@ futures-util = "0.3"
 gloo-timers = "0.4"
 serde-wasm-bindgen = "0.6"
 web-sys = { version = "0.3", features = ["Window", "Navigator", "CredentialsContainer", "CredentialCreationOptions", "CredentialRequestOptions", "AbortController", "AbortSignal", "Location", "History", "Request", "RequestInit", "RequestMode", "RequestCredentials", "RequestCache", "RequestRedirect", "ReferrerPolicy", "Response", "Headers", "BroadcastChannel", "Event", "MessageEvent", "EventTarget", "Performance", "UserActivation"] }
-getrandom = { version = "0.2", features = ["js"] }
+getrandom02 = { package = "getrandom", version = "0.2", features = ["js"] }
 
 [dev-dependencies]
 futures = "0.3"

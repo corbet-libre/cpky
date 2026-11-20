@@ -15,9 +15,6 @@ pub(super) const MAX_SEALED: usize = callback::MAX_CALLBACK + 49;
 
 pub(super) fn random() -> Result<Zeroizing<[u8; 32]>, Error> {
     let mut bytes = Zeroizing::new([0; 32]);
-    #[cfg(target_arch = "wasm32")]
-    getrandom::getrandom(bytes.as_mut()).map_err(|_| Error::Unavailable)?;
-    #[cfg(not(target_arch = "wasm32"))]
     getrandom::fill(bytes.as_mut()).map_err(|_| Error::Unavailable)?;
     Ok(bytes)
 }
