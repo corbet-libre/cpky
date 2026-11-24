@@ -3,14 +3,14 @@
 Write code, comments and documentation in English. Owned code forbids unsafe
 Rust (`#![forbid(unsafe_code)]`, `src/lib.rs:2`).
 
-## Build and test (lane: `~/agents/scratch/cbuild <lane> ...`)
+## Build and test
 
-- `fmt -p cpky -- --check`
-- `test -p cpky --all-features`
+- `cargo fmt -p cpky -- --check`
+- `cargo test -p cpky --all-features`
   (lib 38 + it 6 + doc 4, exit 0;
   `--locked` needs CI's resolve refresh)
-- `clippy -p cpky --all-features --all-targets -- -D warnings`
-- `clippy -p cpky --target wasm32-unknown-unknown --all-features --lib -- -D warnings`
+- `cargo clippy -p cpky --all-features --all-targets -- -D warnings`
+- `cargo clippy -p cpky --target wasm32-unknown-unknown --all-features --lib -- -D warnings`
 - CI-only (Crow `.ci/verify.sh`): wasm exec via the selenium browser runner
   with the virtual authenticator, nightly coverage gates; browser protocol
   vectors do not imply platform support (`docs/CONTRACT.md:62-64`)
